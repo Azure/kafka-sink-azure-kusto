@@ -21,15 +21,7 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
       - name: Run the Maven package phase
-        # Credentials are passed only via environment variables (read by ITSetup) to keep them off the command line.
         run: mvn clean package
-        env:
-          appId: ${{ secrets.APP_ID }}
-          authority: ${{ secrets.TENANT_ID }}
-          appKey: ${{ secrets.APP_SECRET }}
-          database: ${{ secrets.DATABASE }}
-          cluster: ${{ secrets.CLUSTER }}
-          ingest: ${{ secrets.INGEST }}
 
       - name: Get versions
         id: get_version
