@@ -6,12 +6,16 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     strategy:
       matrix:
         java: [ '17' ]
     name: Java ${{ matrix.java }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Setup Java ${{ matrix.java }}
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
@@ -19,25 +23,19 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
       - name: Run the Maven package phase
-        run: mvn clean package -DappId=${{ secrets.APP_ID }} -Dcluster=${{ secrets.CLUSTER }} -DappKey=${{ secrets.APP_SECRET }} -Dauthority=${{ secrets.TENANT_ID }} -Ddatabase=${{ secrets.DATABASE }} -Dingest=${{ secrets.INGEST }}
-        env:
-          appId: ${{ secrets.APP_ID }}
-          authority: ${{ secrets.TENANT_ID }}
-          appKey: ${{ secrets.APP_SECRET }}
-          database: ${{ secrets.DATABASE }}
-          cluster: ${{ secrets.CLUSTER }}
-          ingest: ${{ secrets.INGEST }}
+        run: mvn clean package
 
       - name: Get versions
         id: get_version
         run: |
-          echo ::set-output name=VERSION::$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
+          echo "VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)" >> "$GITHUB_OUTPUT"
       - name: Move artifacts to staging
+        env:
+          VERSION: ${{ steps.get_version.outputs.VERSION }}
         run: |
-          version=${{ steps.get_version.outputs.VERSION }}
           mkdir staging
           cp target/*.jar staging
-          cp target/components/packages/microsoftcorporation-kafka-sink-azure-kusto-${{ steps.get_version.outputs.VERSION }}.zip staging
+          cp "target/components/packages/microsoftcorporation-kafka-sink-azure-kusto-${VERSION}.zip" staging
       - name: Github Release
         uses: anton-yurchenko/git-release@ec9c5b5c36b27eaffc628785b9183eae54601200 # v6.0.0
         env:
