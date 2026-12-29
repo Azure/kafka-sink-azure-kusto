@@ -11,13 +11,13 @@
     <version>5.3.7</version>
     <properties>
         <!-- Compile dependencies -->
-        <az.core.version>1.57.0</az.core.version>
-        <az.core.http.netty.version>1.16.2</az.core.http.netty.version>
-        <az.identity.version>1.18.1</az.identity.version>
+        <az.core.version>1.62.0</az.core.version>
+        <az.core.http.netty.version>1.18.0</az.core.http.netty.version>
+        <az.identity.version>1.19.1</az.identity.version>
         <commoncodec.version>1.23.0</commoncodec.version>
         <commonio.version>2.22.0</commonio.version>
         <json.smart.version>2.6.0</json.smart.version>
-        <kusto.sdk.version>7.0.5</kusto.sdk.version>
+        <kusto.sdk.version>8.0.5</kusto.sdk.version>
         <kafka.version>4.4.0</kafka.version>
         <reactor.netty.version>1.3.2</reactor.netty.version>
         <!-- Test dependencies -->
@@ -33,7 +33,7 @@
         <kafka.connect.avro.converter.version>8.4.1</kafka.connect.avro.converter.version>
         <!-- Plugin dependencies -->
         <dependency-check-maven.version>13.1.0</dependency-check-maven.version>
-        <extra.enforcer.rules.version>1.12.1</extra.enforcer.rules.version>
+        <extra.enforcer.rules.version>1.14.0</extra.enforcer.rules.version>
         <formatter.version>2.29.0</formatter.version>
         <spotless.version>3.12.0</spotless.version>
         <maven.enforcer.plugin.version>3.8.0</maven.enforcer.plugin.version>
@@ -77,6 +77,18 @@
                 <version>${jackson.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <!-- kusto-data/kusto-ingest depend on an older azure-core than azure-identity's
+                 azure-core-http-netty requires; pin both so they stay compatible -->
+            <dependency>
+                <groupId>com.azure</groupId>
+                <artifactId>azure-core</artifactId>
+                <version>${az.core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.azure</groupId>
+                <artifactId>azure-core-http-netty</artifactId>
+                <version>${az.core.http.netty.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
