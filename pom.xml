@@ -22,7 +22,7 @@
         <reactor.netty.version>1.3.2</reactor.netty.version>
         <!-- Test dependencies -->
         <avro.random.generator.version>0.4.1</avro.random.generator.version>
-        <awaitility.version>4.4.0</awaitility.version>
+        <awaitility.version>4.4.1</awaitility.version>
         <jsonassert.version>1.5.3</jsonassert.version>
         <junit.version>6.1.3</junit.version>
         <mockito.version>5.25.0</mockito.version>
@@ -32,14 +32,14 @@
         <!-- Provided dependencies -->
         <kafka.connect.avro.converter.version>8.1.1</kafka.connect.avro.converter.version>
         <!-- Plugin dependencies -->
-        <dependency-check-maven.version>13.0.0</dependency-check-maven.version>
+        <dependency-check-maven.version>13.1.0</dependency-check-maven.version>
         <extra.enforcer.rules.version>1.11.0</extra.enforcer.rules.version>
         <formatter.version>2.29.0</formatter.version>
         <spotless.version>3.12.0</spotless.version>
-        <maven.enforcer.plugin.version>3.7.0</maven.enforcer.plugin.version>
+        <maven.enforcer.plugin.version>3.8.0</maven.enforcer.plugin.version>
         <mvn.assembly.plugin.version>3.8.0</mvn.assembly.plugin.version>
         <mvn.compiler.plugin.version>3.16.0</mvn.compiler.plugin.version>
-        <mvn.failsafe.plugin.version>3.6.1</mvn.failsafe.plugin.version>
+        <mvn.failsafe.plugin.version>3.7.0</mvn.failsafe.plugin.version>
         <mvn.surefire.plugin.version>3.0.0</mvn.surefire.plugin.version>
         <plexus.version>4.0.2</plexus.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
